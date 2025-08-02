@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEYL - Teaching English to Young Learners</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .game-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .main-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .subtitle {
+            color: #f8f9fa;
+            font-size: 1.2rem;
+        }
+        .hidden {
+            display: none;
+        }
+        .word-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .word-card:hover {
+            transform: scale(1.05);
+        }
+        .correct {
+            background-color: #28a745 !important;
+            color: white;
+        }
+        .incorrect {
+            background-color: #dc3545 !important;
+            color: white;
+        }
+        .score-display {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .phonics-btn {
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .phonics-btn:hover {
+            transform: scale(1.1);
+        }
+        .spelling-input {
+            font-size: 2rem;
+            text-align: center;
+            border-radius: 15px;
+            border: 3px solid #007bff;
+            padding: 15px;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-weight: bold;
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Celebration animations */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rainbow {
+            0% { background: #ff0000; }
+            16% { background: #ff8000; }
+            33% { background: #ffff00; }
+            50% { background: #00ff00; }
+            66% { background: #0080ff; }
+            83% { background: #8000ff; }
+            100% { background: #ff0000; }
+        }
+        
+        .celebrate {
+            animation: bounce 0.6s ease-in-out 3;
+        }
+        
+        .pulse-effect {
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+        
+        .rainbow-bg {
+            animation: rainbow 2s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="mainMenu" class="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center">
+        <h1 class="main-title text-center mb-3">🌟 TEYL Games 🌟</h1>
+        <p class="subtitle text-center mb-5">Teaching English to Young Learners</p>
+        
+        <div class="row w-100 justify-content-center">
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card game-card h-100 bg-primary text-white text-center p-4" onclick="startVocabularyGame()">
+                    <div class="card-body">
+                        <i class="fas fa-images game-icon text-warning"></i>
+                        <h4>Vocabulary Match</h4>
+                        <p>Match words with pictures!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card game-card h-100 bg-success text-white text-center p-4" onclick="startPhonicsGame()">
+                    <div class="card-body">
+                        <i class="fas fa-volume-up game-icon text-warning"></i>
+                        <h4>Phonics Fun</h4>
+                        <p>Learn letter sounds!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card game-card h-100 bg-warning text-dark text-center p-4" onclick="startSpellingGame()">
+                    <div class="card-body">
+                        <i class="fas fa-spell-check game-icon text-primary"></i>
+                        <h4>Spelling Bee</h4>
+                        <p>Spell the words correctly!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vocabulary Matching Game -->
+    <div id="vocabularyGame" class="container-fluid vh-100 hidden">
+        <button class="back-btn" onclick="showMainMenu()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+        
+        <div class="row h-100 align-items-center">
+            <div class="col-12 text-center mb-4">
+                <h2 class="text-white">Match the Word with the Picture!</h2>
+                <div class="score-display d-inline-block">
+                    Score: <span id="vocabScore">0</span>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <h3 class="text-white text-center mb-4">Words</h3>
+                <div id="wordCards" class="row g-3"></div>
+            </div>
+            
+            <div class="col-md-6">
+                <h3 class="text-white text-center mb-4">Pictures</h3>
+                <div id="pictureCards" class="row g-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phonics Game -->
+    <div id="phonicsGame" class="container-fluid vh-100 hidden">
+        <button class="back-btn" onclick="showMainMenu()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+        
+        <div class="row h-100 align-items-center justify-content-center">
+            <div class="col-12 text-center">
+                <h2 class="text-white mb-4">Click the Letter to Hear Its Sound!</h2>
+                <div class="score-display d-inline-block mb-4">
+                    Practice Mode - Have Fun!
+                </div>
+                
+                <div id="phonicsLetters" class="text-center"></div>
+                
+                <div class="mt-4">
+                    <h3 class="text-white">Current Letter:</h3>
+                    <div id="currentLetter" class="display-1 text-warning bg-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 150px; height: 150px; font-weight: bold;">
+                        A
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spelling Game -->
+    <div id="spellingGame" class="container-fluid vh-100 hidden">
+        <button class="back-btn" onclick="showMainMenu()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+        
+        <div class="row h-100 align-items-center justify-content-center">
+            <div class="col-12 text-center">
+                <h2 class="text-white mb-4">Spell the Word!</h2>
+                <div class="score-display d-inline-block mb-4">
+                    Score: <span id="spellingScore">0</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div id="spellingImage" class="mb-3">
+                        <div class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 200px; height: 200px; font-size: 6rem;">
+                            🐱
+                        </div>
+                    </div>
+                    <button class="btn btn-info btn-lg mb-3" onclick="playSpellingSound()">
+                        <i class="fas fa-play"></i> Hear the Word
+                    </button>
+                </div>
+                
+                <div class="mb-4">
+                    <input type="text" id="spellingInput" class="spelling-input" placeholder="Type here..." maxlength="10">
+                </div>
+                
+                <div>
+                    <button class="btn btn-success btn-lg me-3" onclick="checkSpelling()">
+                        <i class="fas fa-check"></i> Check
+                    </button>
+                    <button class="btn btn-warning btn-lg" onclick="nextSpellingWord()">
+                        <i class="fas fa-forward"></i> Next Word
+                    </button>
+                </div>
+                
+                <div id="spellingFeedback" class="mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
